@@ -197,6 +197,16 @@ return {
             client.server_capabilities.documentRangeFormattingProvider = false
             -- ... other on_attach logic
           end,
+          keys = {
+            {
+              "<C-m>",
+              function()
+                Snacks.picker.lsp_workspace_symbols({ filter = LazyVim.config.kind_filter })
+              end,
+              desc = "LSP Workspace Symbols",
+              has = "workspace/symbols",
+            },
+          },
         },
         clangd = {
           mason = false, -- this just doesn't work anywhere other than macos
@@ -231,7 +241,7 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter",
-    --enabled = false,
+    --enabled = false, -- this is awful but it's crashing
     opts = {
       indent = {
         enable = true,
