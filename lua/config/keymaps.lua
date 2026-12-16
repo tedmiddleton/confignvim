@@ -19,6 +19,5 @@ vim.api.nvim_set_keymap("c", "df", "<Esc>", { noremap = true, silent = true })
 vim.api.nvim_set_keymap("x", "<C-c><C-c>", "<Plug>SlimeRegionSend", {})
 vim.api.nvim_set_keymap("n", "<C-c><C-c>", "<Plug>SlimeParagraphSend", {})
 vim.api.nvim_set_keymap("n", "<C-c>v", "<Plug>SlimeConfig<CR>", { noremap = true, silent = true })
--- Need to figure out an alternative to this
---vim.api.nvim_set_keymap("n", "<leader>s", "<Plug>SlimeSendCell", { noremap = true, silent = true })
+vim.api.nvim_set_keymap("n", "<leader>v", "<Plug>SlimeSendCell", { noremap = true, silent = true })
 

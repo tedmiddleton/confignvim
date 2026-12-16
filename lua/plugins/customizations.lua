@@ -170,6 +170,12 @@ return {
   },
   {
     "jpalardy/vim-slime",
+    init = function()
+      --vim.g.slime_no_mappings = 1
+      vim.g.slime_target = "tmux"
+      vim.g.slime_cell_delimiter = "#%%"
+      vim.g.slime_no_mappings = 1
+    end
   },
   {
     "LazyVim/LazyVim",
@@ -199,12 +205,12 @@ return {
           end,
           keys = {
             {
-              "<C-m>",
+              "<C-g>",
               function()
-                Snacks.picker.lsp_workspace_symbols({ filter = LazyVim.config.kind_filter })
+                Snacks.picker.lsp_workspace_symbols({ filter = { typescript = true, typescriptreact = true } })
               end,
               desc = "LSP Workspace Symbols",
-              has = "workspace/symbols",
+              has = "workspace/symbol",
             },
           },
         },
@@ -214,12 +220,12 @@ return {
           keys = {
             { "<C-a>", "<cmd>ClangdSwitchSourceHeader<cr>" },
             {
-              "<C-m>",
+              "<C-g>",
               function()
                 Snacks.picker.lsp_workspace_symbols({ filter = LazyVim.config.kind_filter })
               end,
               desc = "LSP Workspace Symbols",
-              has = "workspace/symbols",
+              has = "workspace/symbol",
             },
           },
         },

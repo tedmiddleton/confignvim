@@ -15,7 +15,3 @@ vim.opt.softtabstop = 4
 -- LazyVim auto format
 --vim.g.autoformat = false
 
--- Vim Slime
-vim.g.slime_target = "tmux"
-vim.g.slime_cell_delimiter = "#%%"
-vim.g.slime_no_mappings = 1
