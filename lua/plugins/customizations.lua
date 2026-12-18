@@ -166,6 +166,27 @@ return {
       },
       { "<C-h>", LazyVim.pick("oldfiles"), desc = "Recent" },
       { "<C-p>", LazyVim.pick("live_grep"), desc = "Grep (Root Dir)" },
+      {
+        "<C-g>",
+        function()
+          local filter = { [vim.bo.filetype] = true }
+          if #vim.lsp.get_clients({ bufnr = 0, method = "workspace/symbol" }) > 0 then
+            return Snacks.picker.lsp_workspace_symbols({ filter = filter })
+          end
+          if #vim.fn.tagfiles() > 0 then
+            return Snacks.picker.tags({ title = "Workspace Symbols (Tags)" })
+          end
+          if #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/documentSymbol" }) > 0 then
+            return Snacks.picker.lsp_symbols({ title = "File Symbols (LSP)", filter = filter })
+          end
+          local ok, parser = pcall(vim.treesitter.get_parser, 0)
+          if ok and parser and vim.treesitter.query.get(parser:lang(), "locals") then
+            return Snacks.picker.treesitter({ title = "File Symbols (Tree-sitter)" })
+          end
+          vim.notify("No symbol source for this buffer. Use Ctrl-P to search the project.")
+        end,
+        desc = "Find Symbols",
+      },
     },
   },
   {
@@ -203,30 +224,12 @@ return {
             client.server_capabilities.documentRangeFormattingProvider = false
             -- ... other on_attach logic
           end,
-          keys = {
-            {
-              "<C-g>",
-              function()
-                Snacks.picker.lsp_workspace_symbols({ filter = { typescript = true, typescriptreact = true } })
-              end,
-              desc = "LSP Workspace Symbols",
-              has = "workspace/symbol",
-            },
-          },
         },
         clangd = {
           mason = false, -- this just doesn't work anywhere other than macos
           filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto' },
           keys = {
             { "<C-a>", "<cmd>ClangdSwitchSourceHeader<cr>" },
-            {
-              "<C-g>",
-              function()
-                Snacks.picker.lsp_workspace_symbols({ filter = LazyVim.config.kind_filter })
-              end,
-              desc = "LSP Workspace Symbols",
-              has = "workspace/symbol",
-            },
           },
         },
       },
